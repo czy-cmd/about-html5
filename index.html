@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML 速查手册</title>
+<style>
+:root{
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --ink:#1f2329;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --brand:#2563eb;
+  --brand-2:#6d28d9;
+  --tag:#c7254e;
+  --code-bg:#1e293b;
+  --code-ink:#e2e8f0;
+  --code-tag:#7dd3fc;
+  --code-attr:#fbbf24;
+  --code-val:#34d399;
+  --code-com:#64748b;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:150px;}
+body{margin:0;font-family:"Microsoft YaHei","PingFang SC",-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;}
+
+/* 艺术封面 */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 55%,#2563eb 100%);
+  color:#fff;text-align:center;padding:64px 20px 68px;
+}
+.hero .deco{
+  position:absolute;color:rgba(255,255,255,.18);
+  font-family:Consolas,Menlo,monospace;font-weight:700;line-height:1;
+  user-select:none;pointer-events:none;
+}
+.hero .d1{font-size:96px;left:6%;top:18%;transform:rotate(-12deg);}
+.hero .d2{font-size:60px;right:8%;top:12%;transform:rotate(8deg);}
+.hero .d3{font-size:52px;left:14%;bottom:12%;transform:rotate(10deg);}
+.hero .d4{font-size:80px;right:12%;bottom:16%;transform:rotate(-6deg);}
+.hero-title{margin:0;font-size:44px;font-weight:800;letter-spacing:2px;position:relative;}
+.hero-title .slash{opacity:.85;font-family:Consolas,Menlo,monospace;}
+.hero-sub{margin:14px 0 0;font-size:16px;opacity:.9;letter-spacing:1px;position:relative;}
+
+/* 工具栏 */
+.toolbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+  padding:12px 16px 10px;
+  display:flex;flex-direction:column;gap:10px;align-items:center;
+}
+.search{position:relative;width:min(560px,100%);}
+.search input{
+  width:100%;padding:10px 14px 10px 40px;border:1px solid var(--line);border-radius:24px;
+  font-size:14px;outline:none;background:var(--bg);transition:border-color .15s,box-shadow .15s;
+}
+.search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+.search::before{content:"\2315";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;}
+.topnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:760px;}
+.topnav a{
+  font-size:13px;color:var(--ink);text-decoration:none;
+  padding:5px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+  transition:all .12s;white-space:nowrap;
+}
+.topnav a:hover{border-color:var(--brand);color:var(--brand);background:#eff6ff;}
+.count{font-size:12px;color:var(--muted);}
+
+/* 内容 */
+.content{max-width:840px;margin:0 auto;padding:24px 16px 64px;}
+.card-section{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.card-section h2{margin:0 0 6px;font-size:21px;color:var(--brand);padding-bottom:10px;border-bottom:2px solid var(--line);}
+.sec-desc{margin:0 0 14px;font-size:13px;color:var(--muted);}
+.item{margin-bottom:14px;}
+.item:last-child{margin-bottom:0;}
+.item-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.tag{font-family:Consolas,Menlo,monospace;font-size:15px;font-weight:700;color:var(--tag);}
+.what{font-size:14px;color:var(--ink);}
+.code{
+  margin:0;background:var(--code-bg);color:var(--code-ink);
+  border-radius:8px;padding:12px 14px;
+  font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.6;
+  overflow:auto;white-space:pre;
+}
+.code .c{color:var(--code-com);font-style:italic;}
+.code .t{color:var(--code-tag);}
+.code .a{color:var(--code-attr);}
+.code .v{color:var(--code-val);}
+
+.hidden{display:none !important;}
+.empty{display:none;text-align:center;color:var(--muted);padding:48px;font-size:14px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="deco d1">&lt;/&gt;</span>
+  <span class="deco d2">{ }</span>
+  <span class="deco d3">&lt;a&gt;</span>
+  <span class="deco d4">&lt;div&gt;</span>
+  <h1 class="hero-title"><span class="slash">&lt;/&gt;</span> HTML 速查手册</h1>
+  <p class="hero-sub">常用标签与用法速查 · HTML5</p>
+</header>
+
+<div class="toolbar">
+  <div class="search"><input id="q" type="text" placeholder="搜索标签或关键词…"></div>
+  <nav class="topnav" id="nav"></nav>
+  <div class="count" id="count"></div>
+</div>
+
+<main class="content" id="main"></main>
+<div class="empty" id="empty">没有匹配的内容</div>
+
+<script>
+const SECTIONS = [
+{id:"skeleton", name:"文档骨架", desc:"每个 HTML 文件的基本框架和头部配置。", items:[
+  {t:"<!DOCTYPE html>", w:"声明文档类型为 HTML5，必须写在第一行。", c:'<!DOCTYPE html>'},
+  {t:"<html>", w:"根元素，所有内容都包在它里面。lang 声明语言。", c:'<html lang="zh-CN">\n  ...\n</html>'},
+  {t:"<head>", w:"头部区，放元信息、标题、引入资源，不在页面显示。", c:'<head>\n  <meta charset="UTF-8">\n  <title>标题</title>\n</head>'},
+  {t:"<body>", w:"页面主体，用户看到的所有内容都写在这里。", c:'<body>\n  <h1>你好</h1>\n</body>'},
+  {t:"<meta charset>", w:"声明字符编码，防中文乱码，放在 head 最前。", c:'<meta charset="UTF-8">'},
+  {t:"<meta viewport>", w:"适配手机屏幕，让页面按设备宽度缩放。", c:'<meta name="viewport" content="width=device-width, initial-scale=1.0">'},
+  {t:"<title>", w:"浏览器标签页显示的标题。", c:'<title>我的网页</title>'},
+  {t:"<link>", w:"引入外部 CSS 样式表，放 head。", c:'<link rel="stylesheet" href="style.css">'},
+  {t:"<style>", w:"在页面内直接写 CSS 样式，放 head。", c:'<style>\n  body{ background: #fff; }\n</style>'},
+  {t:"<script>", w:"引入或内嵌 JavaScript，src 引入外部文件。", c:'<script src="app.js"><\/script>\n<script>alert("hi")<\/script>'},
+  {t:"<!-- 注释 -->", w:"注释，浏览器不显示，用于给自己留说明。", c:'<!-- 这里是注释 -->'},
+]},
+{id:"text", name:"文本与排版", desc:"标题、段落、各种文字样式。", items:[
+  {t:"<h1> ~ <h6>", w:"六级标题，h1 最大最重要，一个页面建议只有一个 h1。", c:'<h1>一级标题</h1>\n<h2>二级标题</h2>\n<h3>三级标题</h3>'},
+  {t:"<p>", w:"段落，块级元素，上下自带间距。", c:'<p>这是第一段。</p>\n<p>这是第二段。</p>'},
+  {t:"<br>", w:"强制换行，无闭合标签，行内使用。", c:'第一行<br>第二行'},
+  {t:"<hr>", w:"水平分隔线，视觉上分割内容。", c:'<hr>'},
+  {t:"<strong>", w:"加粗，语义为「重要内容」。", c:'<strong>重点内容</strong>'},
+  {t:"<em>", w:"斜体，语义为「强调」。", c:'<em>强调文字</em>'},
+  {t:"<b> / <i>", w:"仅加粗 / 仅斜体，无语义（纯粹样式）。", c:'<b>加粗</b> <i>斜体</i>'},
+  {t:"<u>", w:"下划线。", c:'<u>带下划线</u>'},
+  {t:"<s> / <del>", w:"删除线，del 语义为「已删除」。", c:'<s>原价 99</s> <del>已删除内容</del>'},
+  {t:"<mark>", w:"高亮标记，背景变黄。", c:'重点的<mark>关键词</mark>'},
+  {t:"<small>", w:"小号字，常用于注释、版权。", c:'<small>© 2026</small>'},
+  {t:"<sup> / <sub>", w:"上标 / 下标，如平方、化学式。", c:'x<sup>2</sup>  H<sub>2</sub>O'},
+  {t:"<code>", w:"行内代码，等宽字体显示。", c:'用 <code>console.log()</code> 输出'},
+  {t:"<pre>", w:"预格式文本，保留空格和换行，适合贴代码块。", c:'<pre>\n  保留  空格\n    和换行\n</pre>'},
+  {t:"<blockquote>", w:"引用块，整体缩进，用于引用他人文字。", c:'<blockquote>这是一段引用。</blockquote>'},
+  {t:"<span>", w:"行内容器，无语义，配合 CSS/JS 给局部文字加样式。", c:'价格 <span style="color:red">99</span> 元'},
+]},
+{id:"list", name:"列表", desc:"有序、无序、描述三种列表。", items:[
+  {t:"<ul> + <li>", w:"无序列表，前面带圆点。", c:'<ul>\n  <li>苹果</li>\n  <li>香蕉</li>\n</ul>'},
+  {t:"<ol> + <li>", w:"有序列表，前面带数字，start 可改起始编号。", c:'<ol start="3">\n  <li>第三步</li>\n  <li>第四步</li>\n</ol>'},
+  {t:"<dl>/<dt>/<dd>", w:"描述列表：dt 是名词，dd 是解释。", c:'<dl>\n  <dt>HTML</dt>\n  <dd>超文本标记语言</dd>\n</dl>'},
+]},
+{id:"link", name:"链接与锚点", desc:"跳转、新窗口、页内锚点、邮箱电话。", items:[
+  {t:"<a href>", w:"超链接，href 是目标地址。", c:'<a href="https://example.com">点我跳转</a>'},
+  {t:'target="_blank"', w:"在新标签页打开链接。", c:'<a href="https://example.com" target="_blank">新窗口打开</a>'},
+  {t:"锚点 #id", w:"跳到本页某个元素（该元素需有对应 id）。", c:'<a href="#sec2">跳到第二节</a>\n<h2 id="sec2">第二节</h2>'},
+  {t:"mailto: / tel:", w:"点击发邮件 / 打电话。", c:'<a href="mailto:a@b.com">发邮件</a>\n<a href="tel:13800000000">打电话</a>'},
+  {t:"download", w:"点击下载文件而非打开。", c:'<a href="file.pdf" download>下载 PDF</a>'},
+]},
+{id:"media", name:"图片与媒体", desc:"图片、音频、视频、内嵌页面。", items:[
+  {t:"<img>", w:"插入图片，src 是地址，alt 是加载失败时的替代文字。", c:'<img src="photo.jpg" alt="一张照片" width="300">'},
+  {t:"<figure>/<figcaption>", w:"图文组合，配一段说明文字。", c:'<figure>\n  <img src="p.jpg" alt="图">\n  <figcaption>图 1：示例</figcaption>\n</figure>'},
+  {t:"<audio>", w:"插入音频，controls 显示播放控件。", c:'<audio src="song.mp3" controls></audio>'},
+  {t:"<video>", w:"插入视频，controls 播放控件，可设 width。", c:'<video src="movie.mp4" controls width="640"></video>'},
+  {t:"<iframe>", w:"内嵌另一个网页（如地图、视频）。", c:'<iframe src="https://example.com" width="600" height="400"></iframe>'},
+  {t:"<picture>", w:"响应式图片，按屏幕条件加载不同图。", c:'<picture>\n  <source media="(min-width:800px)" srcset="big.jpg">\n  <img src="small.jpg" alt="图">\n</picture>'},
+]},
+{id:"table", name:"表格", desc:"表格结构、表头、合并单元格。", items:[
+  {t:"<table>", w:"表格容器，border 属性可加边框。", c:'<table border="1">\n  ...\n</table>'},
+  {t:"<tr> / <td> / <th>", w:"行 / 单元格 / 表头单元格（加粗居中）。", c:'<tr>\n  <th>姓名</th><th>分数</th>\n</tr>\n<tr>\n  <td>小明</td><td>90</td>\n</tr>'},
+  {t:"<thead>/<tbody>/<tfoot>", w:"表头区 / 数据区 / 汇总区，利于结构和样式。", c:'<table>\n  <thead><tr><th>列1</th></tr></thead>\n  <tbody><tr><td>数据</td></tr></tbody>\n</table>'},
+  {t:"<caption>", w:"表格标题，显示在表格上方。", c:'<table>\n  <caption>成绩表</caption>\n  ...\n</table>'},
+  {t:"colspan / rowspan", w:"合并列 / 合并行。", c:'<td colspan="2">跨两列</td>\n<td rowspan="2">跨两行</td>'},
+]},
+{id:"form", name:"表单", desc:"输入框、按钮、下拉、多行文本等收集用户输入。", items:[
+  {t:"<form>", w:"表单容器，action 提交地址，method 提交方式。", c:'<form action="/submit" method="post">\n  ...\n</form>'},
+  {t:'<input type="text">', w:"单行文本框。", c:'<input type="text" placeholder="请输入">'},
+  {t:'<input type="password">', w:"密码框，输入显示为圆点。", c:'<input type="password">'},
+  {t:'type="email"/"number"/"date"', w:"邮箱 / 数字 / 日期，自带格式校验或选择器。", c:'<input type="email">\n<input type="number" min="0" max="100">\n<input type="date">'},
+  {t:'type="checkbox"/"radio"', w:"多选框 / 单选框（radio 同名互斥）。", c:'<input type="checkbox"> 记住我\n<input type="radio" name="g"> 男\n<input type="radio" name="g"> 女'},
+  {t:'<input type="file">', w:"文件选择。", c:'<input type="file">'},
+  {t:'type="submit"/"reset"/"button"', w:"提交 / 重置 / 普通按钮。", c:'<input type="submit" value="提交">\n<input type="reset" value="重置">\n<input type="button" value="点我">'},
+  {t:'type="range"/"color"', w:"滑块 / 颜色选择器。", c:'<input type="range" min="0" max="10">\n<input type="color">'},
+  {t:"<label>", w:"绑定表单控件的说明文字，点击文字可聚焦控件。", c:'<label><input type="checkbox"> 同意协议</label>'},
+  {t:"<textarea>", w:"多行文本框，rows/cols 设行数列数。", c:'<textarea rows="5" cols="30">默认文字</textarea>'},
+  {t:"<select> + <option>", w:"下拉选择框。", c:'<select>\n  <option>语文</option>\n  <option>数学</option>\n</select>'},
+  {t:"<button>", w:"按钮，比 input button 更灵活，可放文字/图标。", c:'<button type="submit">提交</button>'},
+  {t:"<fieldset>/<legend>", w:"把表单分组，legend 是分组标题。", c:'<fieldset>\n  <legend>基本信息</legend>\n  ...\n</fieldset>'},
+  {t:"placeholder", w:"输入框灰色提示文字，输入后消失。", c:'<input type="text" placeholder="请输入姓名">'},
+  {t:"required", w:"必填项，为空时无法提交。", c:'<input type="text" required>'},
+  {t:"value / checked", w:"设默认值 / 默认选中。", c:'<input type="text" value="默认">\n<input type="checkbox" checked>'},
+  {t:"disabled / readonly", w:"禁用（灰色不可点）/ 只读（可见不可改）。", c:'<input type="text" disabled>\n<input type="text" readonly value="只读">'},
+  {t:"<datalist>", w:"输入框的自动补全候选列表。", c:'<input list="cities">\n<datalist id="cities">\n  <option value="北京">\n  <option value="上海">\n</datalist>'},
+]},
+{id:"semantic", name:"语义化布局", desc:"有含义的区块标签，让结构更清晰。", items:[
+  {t:"<header>", w:"页头 / 区块头部，放 logo、标题、导航。", c:'<header>\n  <h1>站点名</h1>\n</header>'},
+  {t:"<nav>", w:"导航链接区。", c:'<nav>\n  <a href="/">首页</a>\n</nav>'},
+  {t:"<main>", w:"页面主要内容，一个页面一个。", c:'<main>\n  <article>...</article>\n</main>'},
+  {t:"<article>", w:"独立完整的内容块（一篇文章、一条帖子）。", c:'<article>\n  <h2>文章标题</h2>\n  <p>正文…</p>\n</article>'},
+  {t:"<section>", w:"有主题的分区，通常带标题。", c:'<section>\n  <h2>章节</h2>\n  ...\n</section>'},
+  {t:"<aside>", w:"侧边栏、附加信息。", c:'<aside>相关推荐</aside>'},
+  {t:"<footer>", w:"页脚 / 区块底部，放版权、联系方式。", c:'<footer>© 2026 版权所有</footer>'},
+  {t:"<div>", w:"最常用的通用块容器，无语义，用于布局分组。", c:'<div class="box">\n  内容\n</div>'},
+]},
+{id:"attr", name:"通用属性", desc:"几乎所有标签都能用的属性。", items:[
+  {t:"id", w:"唯一标识，一个页面内不重复，用于 CSS/JS/锚点。", c:'<div id="app"></div>'},
+  {t:"class", w:"类名，可多个元素共用，用于 CSS/JS 批量选中。", c:'<p class="red big">文字</p>'},
+  {t:"style", w:"直接写内联 CSS 样式。", c:'<p style="color:red; font-size:20px">文字</p>'},
+  {t:"title", w:"鼠标悬停时显示的提示文字。", c:'<a href="#" title="点这里">链接</a>'},
+  {t:"data-*", w:"自定义数据属性，给 JS 存数据用。", c:'<button data-id="123">删除</button>\n<!-- JS 读取：el.dataset.id -->'},
+  {t:"hidden", w:"隐藏元素（不占位、不显示）。", c:'<div hidden>这是隐藏的</div>'},
+]},
+{id:"entity", name:"字符实体", desc:"特殊符号需转义才能正常显示。", items:[
+  {t:"&nbsp;", w:"不换行空格（连续空格会被浏览器合并，用这个强制保留）。", c:'A&nbsp;&nbsp;B'},
+  {t:"&lt; / &gt;", w:"小于号 / 大于号（避免和标签冲突）。", c:'1 &lt; 2 &gt; 0'},
+  {t:"&amp;", w:"和号 &（& 本身是转义开头）。", c:'A &amp; B'},
+  {t:"&quot;", w:"双引号。", c:'他说 &quot;你好&quot;'},
+  {t:"&copy; / &reg;", w:"版权符号 © / 注册商标 ®。", c:'&copy; 2026  &reg;'},
+]},
+{id:"faq", name:"常见问题", desc:"新手最容易踩的几个坑。", items:[
+  {t:"图片不显示", w:"检查 src 路径是否正确、文件名大小写是否一致。", c:'<img src="images/photo.jpg" alt="图">'},
+  {t:"中文乱码", w:"确认 head 里有 charset 声明。", c:'<meta charset="UTF-8">'},
+  {t:"连续空格只显示一个", w:"改用 &nbsp; 强制保留。", c:'A&nbsp;&nbsp;B'},
+  {t:"块级 vs 行内", w:"块级（div、p、h1）独占一行，行内（span、a、b）不换行。", c:'<div>占一整行</div><span>不换行</span>'},
+]},
+];
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function hl(code){
+  return code
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/(&lt;!--[\s\S]*?--&gt;)/g,'<span class="c">$1</span>')
+    .replace(/(&lt;\/?)([a-zA-Z0-9!]+)/g,'$1<span class="t">$2</span>')
+    .replace(/([a-zA-Z-]+)=(&quot;.*?&quot;)/g,'<span class="a">$1</span>=<span class="v">$2</span>');
+}
+
+function buildNav(){
+  const nav = document.getElementById("nav");
+  SECTIONS.forEach(s=>{
+    const a = document.createElement("a");
+    a.href = "#"+s.id;
+    a.textContent = s.name;
+    nav.appendChild(a);
+  });
+}
+
+function render(filter){
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  let total=0, shown=0;
+  SECTIONS.forEach(s=>{
+    total += s.items.length;
+    const sec = document.createElement("section");
+    sec.id = s.id;
+    sec.className = "card-section";
+    let html = '<h2>'+esc(s.name)+'</h2><p class="sec-desc">'+esc(s.desc)+'</p>';
+    let secShown = 0;
+    s.items.forEach(it=>{
+      const kw = filter.toLowerCase();
+      const hit = !kw || (it.t + it.w + it.c).toLowerCase().includes(kw);
+      if(!hit) return;
+      secShown++; shown++;
+      html += '<div class="item">'
+        + '<div class="item-head"><span class="tag">'+esc(it.t)+'</span><span class="what">'+esc(it.w)+'</span></div>'
+        + '<pre class="code">'+hl(it.c)+'</pre>'
+        + '</div>';
+    });
+    sec.innerHTML = html;
+    if(secShown===0){ sec.classList.add("hidden"); }
+    main.appendChild(sec);
+  });
+  document.getElementById("empty").style.display = shown===0 ? "block":"none";
+  document.getElementById("count").textContent = "共 "+total+" 条 · 匹配 "+shown+" 条";
+}
+
+const q = document.getElementById("q");
+q.addEventListener("input", ()=>render(q.value));
+buildNav();
+render("");
+</script>
+</body>
+</html>
